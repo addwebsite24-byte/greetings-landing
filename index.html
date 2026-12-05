@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Відеопривітання на замовлення - спочатку прев'ю, потім оплата | ADWEB24</title>
+<meta name="description" content="Персональне відеопривітання на ім'я та за фото: мультяшний, фентезі, реалізм. Для дітей і дорослих. Від 500 грн, готово від 24 годин, без передоплати.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:#1c1c28; background:#fff; line-height:1.5; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 18px; }
+  header { padding:16px 0 4px; text-align:center; position:relative; }
+  header img { height:54px; }
+  .lang { position:absolute; right:18px; top:22px; display:flex; gap:6px; }
+  .lang button { border:1.5px solid #d7d7e6; background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; color:#55556e; }
+  .lang button.active { background:#1740a3; border-color:#1740a3; color:#fff; }
+  section { padding:30px 0 6px; }
+  h1 { font-size:30px; line-height:1.2; text-align:center; margin:10px 0 12px; }
+  h2 { font-size:23px; line-height:1.25; text-align:center; margin-bottom:16px; }
+  .sub { text-align:center; font-size:17px; color:#44445a; margin-bottom:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:18px; }
+  .chip { background:#eef3ff; color:#1740a3; border-radius:999px; padding:7px 13px; font-size:14px; font-weight:600; }
+  .video-ph { background:linear-gradient(135deg,#23233a,#3a3a5e); color:#fff; border-radius:16px; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; margin-bottom:18px; text-align:center; padding:16px; }
+  .video-ph .play { width:58px; height:58px; border-radius:50%; background:#ff7a1a; display:flex; align-items:center; justify-content:center; font-size:24px; color:#fff; }
+  .video-ph p { font-size:14px; opacity:.85; }
+  .btn { display:block; background:#ff7a1a; color:#fff; text-align:center; font-size:18px; font-weight:700; padding:16px 20px; border-radius:14px; text-decoration:none; border:none; width:100%; cursor:pointer; }
+  .btn:hover { background:#f06d0d; }
+  .note { text-align:center; font-size:14px; color:#55556e; margin-top:10px; }
+  .occasions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .occasions span { border:1.5px solid #d7d7e6; border-radius:999px; padding:7px 13px; font-size:15px; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:520px){ .cards{ grid-template-columns:1fr; } h1{ font-size:26px; } }
+  .card { border:1.5px solid #e3e3ef; border-radius:16px; overflow:hidden; }
+  .card .thumb { background:linear-gradient(135deg,#2b2b47,#4a4a75); color:#fff; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; font-size:15px; padding:12px; text-align:center; }
+  .card .body { padding:14px; }
+  .card h3 { font-size:17px; margin-bottom:6px; }
+  .card p { font-size:14px; color:#44445a; margin-bottom:10px; }
+  .badge { display:inline-block; background:#ffe9d6; color:#a34d00; font-size:12px; font-weight:700; border-radius:6px; padding:3px 8px; margin-bottom:8px; }
+  .card a { color:#1740a3; font-weight:700; text-decoration:none; font-size:15px; }
+  .list { list-style:none; }
+  .list li { padding:10px 0 10px 34px; position:relative; border-bottom:1px solid #eeeef5; font-size:16px; }
+  .list li:last-child { border-bottom:none; }
+  .list li::before { content:"✓"; position:absolute; left:4px; top:10px; color:#ff7a1a; font-weight:900; }
+  .list b { display:block; }
+  .list span { color:#44445a; font-size:14px; }
+  .steps { display:grid; gap:12px; }
+  .step { display:flex; gap:14px; background:#f7f7fc; border-radius:14px; padding:16px; }
+  .step .n { flex:0 0 38px; height:38px; border-radius:50%; background:#1740a3; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .step b { display:block; margin-bottom:2px; }
+  .step p { font-size:14px; color:#44445a; }
+  .prices { display:grid; gap:10px; }
+  .price { display:flex; justify-content:space-between; align-items:center; border:1.5px solid #e3e3ef; border-radius:14px; padding:16px; }
+  .price b { font-size:17px; }
+  .price .sum { font-size:20px; font-weight:800; color:#1740a3; white-space:nowrap; }
+  .review { background:#f7f7fc; border-radius:16px; padding:18px; }
+  .review .stars { color:#ff7a1a; font-size:18px; letter-spacing:2px; }
+  .review p { margin:8px 0; font-size:16px; }
+  .review .who { color:#55556e; font-size:14px; }
+  .faq details { border-bottom:1px solid #eeeef5; padding:12px 0; }
+  .faq summary { font-weight:700; font-size:16px; cursor:pointer; }
+  .faq details p { margin-top:8px; color:#44445a; font-size:15px; }
+  form { display:grid; gap:10px; }
+  form input, form select, form textarea { width:100%; padding:14px; border:1.5px solid #d7d7e6; border-radius:12px; font-size:16px; font-family:inherit; }
+  form textarea { min-height:74px; resize:vertical; }
+  .final { text-align:center; padding-bottom:14px; }
+  footer { text-align:center; color:#8888a0; font-size:13px; padding:22px 0 30px; }
+  footer a { color:#1740a3; text-decoration:none; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img src="logo.png" alt="ADWEB24">
+  <div class="lang">
+    <button type="button" id="btnUk">UA</button>
+    <button type="button" id="btnRu">RU</button>
+  </div>
+</header>
+
+<section class="wrap">
+  <h1 data-i18n="h1"></h1>
+  <p class="sub" data-i18n="sub"></p>
+  <div class="chips">
+    <span class="chip" data-i18n="chip1"></span>
+    <span class="chip" data-i18n="chip2"></span>
+    <span class="chip" data-i18n="chip3"></span>
+  </div>
+  <video controls playsinline preload="metadata" poster="hero-poster.jpg" src="hero-video-uk.mp4" style="width:100%; border-radius:16px; margin-bottom:18px; background:#23233a;"></video>
+  <a class="btn" href="#order" data-i18n="ctaMain"></a>
+  <p class="note" data-i18n="heroNote"></p>
+</section>
+
+<section class="wrap">
+  <h2 data-i18n="occH"></h2>
+  <div class="occasions">
+    <span data-i18n="occ1"></span><span data-i18n="occ2"></span><span data-i18n="occ3"></span><span data-i18n="occ4"></span><span data-i18n="occ5"></span><span data-i18n="occ6"></span><span data-i18n="occ7"></span>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 data-i18n="stylesH"></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="thumb" data-i18n="thumb1"></div>
+      <div class="body">
+        <span class="badge" data-i18n="badge1"></span>
+        <h3 data-i18n="style1"></h3>
+        <p data-i18n="style1t"></p>
+        <a href="#order" data-i18n="want"></a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb" data-i18n="thumb2"></div>
+      <div class="body">
+        <h3 data-i18n="style2"></h3>
+        <p data-i18n="style2t"></p>
+        <a href="#order" data-i18n="want"></a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb" data-i18n="thumb3"></div>
+      <div class="body">
+        <span class="badge" data-i18n="badge3"></span>
+        <h3 data-i18n="style3"></h3>
+        <p data-i18n="style3t"></p>
+        <a href="#order" data-i18n="want"></a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="thumb" data-i18n="thumb4"></div>
+      <div class="body">
+        <span class="badge" data-i18n="badge4"></span>
+        <h3 data-i18n="style4"></h3>
+        <p data-i18n="style4t"></p>
+        <a href="#order" data-i18n="want"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 data-i18n="persH"></h2>
+  <ul class="list">
+    <li><b data-i18n="p1"></b><span data-i18n="p1t"></span></li>
+    <li><b data-i18n="p2"></b><span data-i18n="p2t"></span></li>
+    <li><b data-i18n="p3"></b><span data-i18n="p3t"></span></li>
+    <li><b data-i18n="p4"></b><span data-i18n="p4t"></span></li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2 data-i18n="stepsH"></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b data-i18n="s1"></b><p data-i18n="s1t"></p></div></div>
+    <div class="step"><div class="n">2</div><div><b data-i18n="s2"></b><p data-i18n="s2t"></p></div></div>
+    <div class="step"><div class="n">3</div><div><b data-i18n="s3"></b><p data-i18n="s3t"></p></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 data-i18n="pricesH"></h2>
+  <div class="prices">
+    <div class="price"><b data-i18n="pr1"></b><span class="sum" data-i18n="pr1s"></span></div>
+    <div class="price"><b data-i18n="pr2"></b><span class="sum" data-i18n="pr2s"></span></div>
+    <div class="price"><b data-i18n="pr3"></b><span class="sum" data-i18n="pr3s"></span></div>
+  </div>
+  <p class="note" data-i18n="priceNote"></p>
+</section>
+
+<section class="wrap">
+  <h2 data-i18n="trustH"></h2>
+  <div class="review">
+    <div class="stars">★★★★★</div>
+    <p data-i18n="review"></p>
+    <p class="who" data-i18n="reviewWho"></p>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2 data-i18n="faqH"></h2>
+  <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+  <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+  <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+  <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+  <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+  <details><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
+</section>
+
+<section class="wrap" id="order">
+  <h2 data-i18n="formH"></h2>
+  <form id="orderForm">
+    <input type="text" id="fName" data-i18n-ph="phName" required>
+    <input type="text" id="fContact" data-i18n-ph="phContact" required>
+    <input type="text" id="fWho" data-i18n-ph="phWho" required>
+    <select id="fStyle"></select>
+    <textarea id="fDetails" data-i18n-ph="phDetails"></textarea>
+    <button class="btn" type="submit" data-i18n="formBtn"></button>
+  </form>
+  <p class="note"><span data-i18n="formNote"></span> <a href="https://t.me/addweb24">t.me/addweb24</a></p>
+</section>
+
+<section class="wrap final">
+  <h2 data-i18n="finalH"></h2>
+  <a class="btn" href="#order" data-i18n="ctaMain"></a>
+  <p class="note" data-i18n="finalNote"></p>
+</section>
+
+<footer>
+  ADWEB24 · <a href="https://www.instagram.com/addwebsite24/">Instagram</a> · <a href="https://t.me/addweb24">Telegram</a>
+</footer>
+
+<script>
+var I18N = {
+uk: {
+  title: "Відеопривітання на замовлення - спочатку прев'ю, потім оплата | ADWEB24",
+  h1: "Відеопривітання, яке зроблене тільки для однієї людини",
+  sub: "Ім'я, фотографії та ваша історія - у справжньому відео. Мультяшний, фентезі або реалізм за фото. Для дітей і дорослих, до будь-якого свята.",
+  chip1: "Спочатку прев'ю - потім оплата", chip2: "Готово від 24 годин", chip3: "Сценарій напишемо ми",
+  videoPh: "Тут буде відео-приклад готового привітання",
+  ctaMain: "Замовити привітання",
+  heroNote: "Без передоплати. Спочатку ви бачите готове відео з водяним знаком - платите, тільки якщо подобається.",
+  occH: "До будь-якого приводу",
+  occ1: "День народження", occ2: "Ювілей", occ3: "Новий рік", occ4: "Річниця", occ5: "Весілля", occ6: "Дитяче свято", occ7: "Просто так",
+  stylesH: "Оберіть стиль",
+  thumb1: "Відео-приклад: мультяшний стиль", thumb2: "Відео-приклад: фентезі", thumb3: "Відео-приклад: реалізм за фото", thumb4: "Відео-приклад: від Діда Мороза",
+  badge1: "ХІТ ДЛЯ ДІТЕЙ", badge3: "ВАУ-ЕФЕКТ", badge4: "СЕЗОН",
+  style1: "Мультяшний", style1t: "Улюблені герої вітають дитину на ім'я. Для дітей 3-10 років.",
+  style2: "Фентезі", style2t: "Іменинник стає героєм казки, фільму або гри. Для дітей і дорослих.",
+  style3: "Реалізм за фото", style3t: "Відео з участю самої людини - як у кіно. Для ювілеїв і дорослих.",
+  style4: "Від Діда Мороза та Санти", style4t: "Іменне новорічне привітання, фото дитини - просто в сюжеті.",
+  want: "Хочу таке →",
+  persH: "Що робить привітання персональним",
+  p1: "Ім'я", p1t: "Герой звертається на ім'я, а не «дорогий друг»",
+  p2: "Фотографії", p2t: "Ваші фото стають частиною сюжету",
+  p3: "Історія", p3t: "Захоплення, жарти і факти, які знаєте тільки ви",
+  p4: "Ваш текст або наш", p4t: "Скажіть пару фраз - сценарій допишемо ми",
+  stepsH: "Як замовити",
+  s1: "Напишіть нам", s1t: "Для кого, привід і пара деталей. Це займе 2 хвилини.",
+  s2: "Отримайте прев'ю", s2t: "Готове відео з водяним знаком - на узгодження, до оплати.",
+  s3: "Сплатіть і заберіть фінал", s3t: "Те саме відео в повній якості, без водяного знака.",
+  pricesH: "Ціни",
+  pr1: "До 20 секунд", pr1s: "500 грн", pr2: "До 40 секунд", pr2s: "750 грн", pr3: "До 60 секунд", pr3s: "1 000 грн",
+  priceNote: "Ціна залежить тільки від довжини відео. Стиль, сценарій і фото в сюжеті - вже включені. Перед Новим роком черга зростає: замовлення до 31 грудня приймаємо до 28 грудня.",
+  trustH: "Нам довіряють свята",
+  review: "Відеоподарунок татові на 60-річчя - замовниця Карина оцінила роботу на 5 зірок.",
+  reviewWho: "Кожне замовлення робимо вручну: не шаблон і не генератор за кнопкою. Сценарій, генерацію та монтаж веде людина. Студія ADWEB24 - AI-відео для бізнесу і приватних клієнтів, 17+ років у digital.",
+  faqH: "Питання і відповіді",
+  q1: "У мене немає тексту. Що робити?", a1: "Напишіть ім'я і пару фактів про людину. Сценарій напишемо ми і надішлемо на узгодження разом із прев'ю.",
+  q2: "Як швидко буде готово?", a2: "Від 24 годин. Якщо відео потрібне до конкретної дати - замовте за 2-3 дні, встигнемо спокійно.",
+  q3: "Що, якщо не сподобається?", a3: "Ви платите тільки після прев'ю. Не сподобалося - не платите, зобов'язань немає.",
+  q4: "Чи можна зробити з фото людини?", a4: "Так, це стиль «Реалізм за фото». Надішліть 2-3 чіткі фото.",
+  q5: "Як я отримаю відео?", a5: "Файлом у Telegram або на пошту, в якості для телефона і телевізора.",
+  q6: "Це тільки для дітей?", a6: "Ні. Ювілеї, річниці та дні народження дорослих - половина наших замовлень.",
+  formH: "Замовити привітання",
+  phName: "Ваше ім'я", phContact: "Куди надіслати прев'ю: Telegram або телефон", phWho: "Кого вітаємо і з чим",
+  phDetails: "Пара слів про людину: захоплення, жарти, що згадати (необов'язково)",
+  styles: ["Мультяшний", "Фентезі", "Реалізм за фото", "Від Діда Мороза та Санти", "Поки не знаю - порадьте"],
+  formBtn: "Отримати прев'ю",
+  formNote: "Натискання кнопки відкриє Telegram із готовим текстом заявки - просто надішліть його. Або напишіть самі:",
+  finalH: "Свято вже в календарі. Відео встигне.",
+  finalNote: "Без передоплати - спочатку прев'ю.",
+  tgHead: "Вітаю! Хочу замовити відеопривітання.",
+  tgName: "Мене звати: ", tgContact: "Куди надіслати прев'ю: ", tgWho: "Вітаємо: ", tgStyle: "Стиль: ", tgDetails: "Про людину: "
+},
+ru: {
+  title: "Видеопоздравление на заказ - сначала превью, потом оплата | ADWEB24",
+  h1: "Видеопоздравление, которое сделано только для одного человека",
+  sub: "Имя, фотографии и ваша история - в настоящем видео. Мультяшный, фэнтези или реализм по фото. Для детей и взрослых, к любому празднику.",
+  chip1: "Сначала превью - потом оплата", chip2: "Готово от 24 часов", chip3: "Сценарий напишем мы",
+  videoPh: "Здесь будет видео-пример готового поздравления",
+  ctaMain: "Заказать поздравление",
+  heroNote: "Без предоплаты. Сначала вы видите готовое видео с водяным знаком - платите, только если нравится.",
+  occH: "К любому поводу",
+  occ1: "День рождения", occ2: "Юбилей", occ3: "Новый год", occ4: "Годовщина", occ5: "Свадьба", occ6: "Детский праздник", occ7: "Просто так",
+  stylesH: "Выберите стиль",
+  thumb1: "Видео-пример: мультяшный стиль", thumb2: "Видео-пример: фэнтези", thumb3: "Видео-пример: реализм по фото", thumb4: "Видео-пример: от Деда Мороза",
+  badge1: "ХИТ ДЛЯ ДЕТЕЙ", badge3: "ВАУ-ЭФФЕКТ", badge4: "СЕЗОН",
+  style1: "Мультяшный", style1t: "Любимые герои поздравляют ребёнка по имени. Для детей 3-10 лет.",
+  style2: "Фэнтези", style2t: "Именинник становится героем сказки, фильма или игры. Для детей и взрослых.",
+  style3: "Реализм по фото", style3t: "Видео с участием самого человека - как в кино. Для юбилеев и взрослых.",
+  style4: "От Деда Мороза и Санты", style4t: "Именное новогоднее поздравление, фото ребёнка - прямо в сюжете.",
+  want: "Хочу такое →",
+  persH: "Что делает поздравление персональным",
+  p1: "Имя", p1t: "Герой обращается по имени, а не «дорогой друг»",
+  p2: "Фотографии", p2t: "Ваши фото становятся частью сюжета",
+  p3: "История", p3t: "Увлечения, шутки и факты, которые знаете только вы",
+  p4: "Ваш текст или наш", p4t: "Скажите пару фраз - сценарий допишем мы",
+  stepsH: "Как заказать",
+  s1: "Напишите нам", s1t: "Для кого, повод и пара деталей. Это займёт 2 минуты.",
+  s2: "Получите превью", s2t: "Готовое видео с водяным знаком - на согласование, до оплаты.",
+  s3: "Оплатите и заберите финал", s3t: "То же видео в полном качестве, без водяного знака.",
+  pricesH: "Цены",
+  pr1: "До 20 секунд", pr1s: "500 грн", pr2: "До 40 секунд", pr2s: "750 грн", pr3: "До 60 секунд", pr3s: "1 000 грн",
+  priceNote: "Цена зависит только от длины видео. Стиль, сценарий и фото в сюжете - уже включены. Перед Новым годом очередь растёт: заказы к 31 декабря принимаем до 28 декабря.",
+  trustH: "Нам доверяют праздники",
+  review: "Видеоподарок папе на 60-летие - заказчица Карина оценила работу на 5 звёзд.",
+  reviewWho: "Каждый заказ делаем вручную: не шаблон и не генератор по кнопке. Сценарий, генерацию и монтаж ведёт человек. Студия ADWEB24 - AI-видео для бизнеса и частных клиентов, 17+ лет в digital.",
+  faqH: "Вопросы и ответы",
+  q1: "У меня нет текста. Что делать?", a1: "Напишите имя и пару фактов о человеке. Сценарий напишем мы и пришлём на согласование вместе с превью.",
+  q2: "Как быстро будет готово?", a2: "От 24 часов. Если видео нужно к конкретной дате - закажите за 2-3 дня, успеем спокойно.",
+  q3: "Что, если не понравится?", a3: "Вы платите только после превью. Не понравилось - не платите, обязательств нет.",
+  q4: "Можно ли сделать с фото человека?", a4: "Да, это стиль «Реализм по фото». Пришлите 2-3 чётких фото.",
+  q5: "Как я получу видео?", a5: "Файлом в Telegram или на почту, в качестве для телефона и телевизора.",
+  q6: "Это только для детей?", a6: "Нет. Юбилеи, годовщины и дни рождения взрослых - половина наших заказов.",
+  formH: "Заказать поздравление",
+  phName: "Ваше имя", phContact: "Куда прислать превью: Telegram или телефон", phWho: "Кого поздравляем и с чем",
+  phDetails: "Пара слов о человеке: увлечения, шутки, что упомянуть (необязательно)",
+  styles: ["Мультяшный", "Фэнтези", "Реализм по фото", "От Деда Мороза и Санты", "Пока не знаю - посоветуйте"],
+  formBtn: "Получить превью",
+  formNote: "Нажатие кнопки откроет Telegram с готовым текстом заявки - просто отправьте его. Или напишите сами:",
+  finalH: "Праздник уже в календаре. Видео успеет.",
+  finalNote: "Без предоплаты - сначала превью.",
+  tgHead: "Здравствуйте! Хочу заказать видеопоздравление.",
+  tgName: "Меня зовут: ", tgContact: "Куда прислать превью: ", tgWho: "Поздравляем: ", tgStyle: "Стиль: ", tgDetails: "О человеке: "
+}};
+var cur = 'uk';
+function setLang(l){
+  cur = l;
+  var d = I18N[l];
+  document.documentElement.lang = l;
+  document.title = d.title;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ var k = el.getAttribute('data-i18n'); if(d[k]) el.textContent = d[k]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ var k = el.getAttribute('data-i18n-ph'); if(d[k]) el.setAttribute('placeholder', d[k]); });
+  var sel = document.getElementById('fStyle');
+  var prev = sel.selectedIndex;
+  sel.innerHTML = '';
+  d.styles.forEach(function(s){ var o = document.createElement('option'); o.textContent = s; sel.appendChild(o); });
+  if(prev >= 0 && prev < d.styles.length) sel.selectedIndex = prev;
+  document.getElementById('btnUk').classList.toggle('active', l === 'uk');
+  document.getElementById('btnRu').classList.toggle('active', l === 'ru');
+  try { localStorage.setItem('adweb24-lang', l); } catch(e){}
+}
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('adweb24-lang'); } catch(e){}
+  var nav = (navigator.language || 'uk').toLowerCase();
+  var start = saved || (nav.indexOf('ru') === 0 ? 'ru' : 'uk');
+  setLang(start === 'ru' ? 'ru' : 'uk');
+  document.getElementById('btnUk').addEventListener('click', function(){ setLang('uk'); });
+  document.getElementById('btnRu').addEventListener('click', function(){ setLang('ru'); });
+})();
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var d = I18N[cur];
+  var t = d.tgHead + '\n'
+    + d.tgName + document.getElementById('fName').value + '\n'
+    + d.tgContact + document.getElementById('fContact').value + '\n'
+    + d.tgWho + document.getElementById('fWho').value + '\n'
+    + d.tgStyle + document.getElementById('fStyle').value + '\n'
+    + d.tgDetails + document.getElementById('fDetails').value;
+  window.open('https://t.me/addweb24?text=' + encodeURIComponent(t), '_blank');
+});
+</script>
+</body>
+</html>
